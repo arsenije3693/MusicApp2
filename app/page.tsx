@@ -39,7 +39,8 @@ export default function DebugAlbumPage() {
         </div>
 
         {/* Admin-only Create New Album Button */}
-        {session?.user.role === "admin" && (
+        {session?.user && session.user.role === "admin" && (
+
           <button
             onClick={handleCreateAlbum}
             style={{

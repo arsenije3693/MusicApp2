@@ -1,24 +1,20 @@
 // lib/services/reviewService.ts
 
-import { ReviewRepository } from "../repositories/reviewRepository";
+import { addReview, getReviewsByAlbum, deleteReview } from "../repositories/reviewRepository";
 import { requireUser } from "../authCheck";
 
 export const ReviewService = {
-  getAll() {
-    return ReviewRepository.getAll();
-  },
-
   getByAlbum(albumId: number) {
-    return ReviewRepository.getByAlbum(albumId);
+    return getReviewsByAlbum(albumId);
   },
 
   create(session: any, data: any) {
     requireUser(session);  // logged-in users + admins
-    return ReviewRepository.create(data);
+    return addReview(data);
   },
 
   delete(session: any, id: number) {
     requireUser(session);
-    return ReviewRepository.delete(id);
+    return deleteReview(id);
   }
 };

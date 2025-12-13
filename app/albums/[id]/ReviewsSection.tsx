@@ -54,7 +54,7 @@ export default function ReviewsSection({
               marginBottom: "0.25rem",
             }}
           >
-            <strong>{review.reviewer}</strong>
+            <strong>{review.username}</strong>
             <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
               <span>⭐ {review.rating}/5</span>
               {isAdmin && (

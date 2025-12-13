@@ -1,4 +1,6 @@
 // app/api/reviews/route.ts
+// force rebuild - cache bust
+
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "../../../lib/auth";

@@ -4,7 +4,7 @@ import NavBar from "./components/NavBar";
 import SessionWrapper from "./SessionWrapper";
 
 export const metadata = {
-  title: "Sparks Music App – Arsenije Brajovic",
+  title: " – Arsenije Brajovic",
   description: "CST-391 Music App Debug View",
 };
 

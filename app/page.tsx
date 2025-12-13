@@ -30,11 +30,11 @@ export default function DebugAlbumPage() {
       >
         <div>
           <h1 style={{ fontSize: "1.6rem", marginBottom: "0.25rem" }}>
-            Sparks Album List (Debug View) – Arsenije Brajovic
+             Arsenije Brajovic
           </h1>
 
           <p style={{ marginBottom: 0, opacity: 0.85 }}>
-            This JSON data is rendered directly from the API response.
+            
           </p>
         </div>
 

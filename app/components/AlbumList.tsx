@@ -51,7 +51,7 @@ export default function AlbumList() {
   return (
     <>
       <div className="card">
-        <h2>Sparks Album List (Debug View) – Arsenije Brajovic</h2>
+        <h2>Album List – Arsenije Brajovic</h2>
         <p style={{ fontSize: "0.875rem", color: "#9ca3af" }}>
           This JSON data is rendered directly from the API response.
         </p>

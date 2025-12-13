@@ -24,7 +24,7 @@ export default function NavBar() {
 
       <div>
         <div style={{ fontSize: "0.75rem", color: "#9ca3af" }}>My Music</div>
-        <div style={{ fontWeight: 700 }}>Sparks Album List – Debug Nav</div>
+        <div style={{ fontWeight: 700 }}>Debug Nav</div>
       </div>
 
       <nav className="nav-links"> 

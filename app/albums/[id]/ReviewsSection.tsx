@@ -1,14 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 
 export default function ReviewsSection({
-  albumReviews,
+  albumId,
 }: {
-  albumReviews: any[];
+  albumId: number;
 }) {
-  const [localReviews, setLocalReviews] = useState(albumReviews);
+  const [localReviews, setLocalReviews] = useState<any[]>([]);
+  
+  useEffect(() => {
+    fetch(`/api/reviews?albumId=${albumId}`)
+      .then(res => res.json())
+      .then(setLocalReviews)
+      .catch(console.error);
+  }, [albumId]);
   const { data: session } = useSession();
   const isAdmin = session?.user?.role === "admin";
 

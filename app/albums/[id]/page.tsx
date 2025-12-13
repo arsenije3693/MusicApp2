@@ -1,7 +1,6 @@
 import { albums } from "../../../lib/albums";
 import { artists } from "../../../lib/artists";
 import { tracks } from "../../../lib/tracks";
-import { reviews } from "../../../lib/reviews";
 
 import Image from "next/image";
 import ClientSection from "./ClientSection";
@@ -26,7 +25,6 @@ export default async function AlbumDetailPage({ params }: PageProps) {
 // Fetch related data
   const artist = artists.find((a) => a.name === album.artist);
   const albumTracks = tracks.filter((t) => t.albumId === albumId);
-  const albumReviews = reviews.filter((r) => r.albumId === albumId);
 
 
 // Render album header
@@ -111,7 +109,7 @@ export default async function AlbumDetailPage({ params }: PageProps) {
       </section>
 
       {/* Reviews */}
-      <ReviewsSection albumReviews={albumReviews} />
+      <ReviewsSection albumId={albumId} />
 
       {/* CLIENT COMPONENT HANDLES SESSION */}
       <ClientSection albumId={albumId} />

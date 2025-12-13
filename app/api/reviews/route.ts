@@ -11,9 +11,10 @@ import {
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const albumId = Number(searchParams.get("albumId"));
+  const albumIdParam = searchParams.get("albumId");
+  const albumId = parseInt(albumIdParam || "", 10);
 
-  if (!albumId) {
+  if (isNaN(albumId)) {
     return NextResponse.json([], { status: 200 });
   }
 
@@ -38,7 +39,14 @@ export async function POST(req: Request) {
 
   try {
     const body = await req.json();
-    const review = await addReview(body);
+    const { albumId, rating, comment } = body;
+    const username = session.user?.email || session.user?.name;
+    
+    if (!username) {
+      return NextResponse.json({ error: "Username required" }, { status: 400 });
+    }
+
+    const review = await addReview({ albumId, username, rating, comment });
     return NextResponse.json(review, { status: 201 });
   } catch (err) {
     console.error("Add review error:", err);

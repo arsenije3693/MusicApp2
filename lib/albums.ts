@@ -219,4 +219,11 @@ export const albums: Album[] = [
     year: 2025,
     coverUrl: "https://images.pexels.com/photos/590493/pexels-photo-590493.jpeg",
   },
+    {
+    id: 31,
+    title: "New album 12 12 25",
+    artist: "123",
+    year: 2025,
+    coverUrl: "https://images.pexels.com/photos/590493/pexels-photo-590493.jpeg",
+  },
 ];

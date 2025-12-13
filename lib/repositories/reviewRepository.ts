@@ -1,27 +1,40 @@
-// lib/repositories/reviewRepository.ts
+import pool from "@/lib/db";
 
-import { reviews, Review } from "../reviews";
+export async function addReview(review: {
+  albumId: number;
+  username: string;
+  rating: number;
+  comment: string;
+}) {
+  const query = `
+    INSERT INTO reviews (album_id, username, rating, comment)
+    VALUES ($1, $2, $3, $4)
+    RETURNING *;
+  `;
 
-export const ReviewRepository = {
-  getAll(): Review[] {
-    return reviews;
-  },
+  const values = [
+    review.albumId,
+    review.username,
+    review.rating,
+    review.comment,
+  ];
 
-  getByAlbum(albumId: number): Review[] {
-    return reviews.filter((r) => r.albumId === albumId);
-  },
+  const result = await pool.query(query, values);
+  return result.rows[0];
+}
 
-  create(data: Review): Review {
-    const newReview = {
-      ...data,
-      id: reviews.length + 1
-    };
-    reviews.push(newReview);
-    return newReview;
-  },
+export async function getReviewsByAlbum(albumId: number) {
+  const query = `
+    SELECT *
+    FROM reviews
+    WHERE album_id = $1
+    ORDER BY created_at DESC;
+  `;
 
-  delete(id: number): void {
-    const index = reviews.findIndex((r) => r.id === id);
-    if (index !== -1) reviews.splice(index, 1);
-  }
-};
+  const result = await pool.query(query, [albumId]);
+  return result.rows;
+}
+
+export async function deleteReview(id: number) {
+  await pool.query("DELETE FROM reviews WHERE id = $1", [id]);
+}

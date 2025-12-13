@@ -1,26 +1,48 @@
 // app/api/reviews/route.ts
 import { NextResponse } from "next/server";
-import { loadReviews, saveReviews } from "../../../lib/reviews";
 import { getServerSession } from "next-auth";
 import { authOptions } from "../../../lib/auth";
+import {
+  addReview,
+  getReviewsByAlbum,
+} from "../../../lib/repositories/reviewRepository";
 
-export async function GET() {
-  const reviews = loadReviews();
-  return NextResponse.json(reviews);
+export async function GET(req: Request) {
+  const { searchParams } = new URL(req.url);
+  const albumId = Number(searchParams.get("albumId"));
+
+  if (!albumId) {
+    return NextResponse.json([], { status: 200 });
+  }
+
+  try {
+    const reviews = await getReviewsByAlbum(albumId);
+    return NextResponse.json(reviews);
+  } catch (err) {
+    console.error("Get reviews error:", err);
+    return NextResponse.json(
+      { error: "Failed to load reviews" },
+      { status: 500 }
+    );
+  }
 }
 
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
-  const body = await req.json();
-  
-  const reviews = loadReviews();
-  const newReview = {
-    id: reviews.length > 0 ? Math.max(...reviews.map(r => r.id)) + 1 : 1,
-    ...body
-  };
-  
-  reviews.push(newReview);
-  await saveReviews(reviews);
-  
-  return NextResponse.json(newReview, { status: 201 });
+
+  if (!session) {
+    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const body = await req.json();
+    const review = await addReview(body);
+    return NextResponse.json(review, { status: 201 });
+  } catch (err) {
+    console.error("Add review error:", err);
+    return NextResponse.json(
+      { error: "Failed to add review" },
+      { status: 500 }
+    );
+  }
 }
